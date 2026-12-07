@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const {
@@ -150,10 +151,15 @@ client.on(Events.InteractionCreate, async (interaction) => {
         components: [row]
       });
     } catch (error) {
-      console.error("Erro ao criar sala:", error);
+      console.error("Erro ao criar sala:", {
+        message: error.message,
+        code: error.code,
+        status: error.response?.status,
+        details: error.response?.data
+      });
+
       await interaction.editReply({
-        content:
-          "Não consegui criar a sala do Google Meet. A integração com o Google ainda pode não estar configurada corretamente. Confira as variáveis do `.env` e a ativação da Google Calendar API."
+        content: "Não consegui criar a sala. Consulte os logs do bot para identificar o erro."
       });
     }
   }
